@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vx AI</title>
+<style>
+body {
+  margin: 0;
+  font-family: Arial;
+  background: #101827;
+  color: white;
+  text-align: center;
+}
+header {
+  background: #17233b;
+  padding: 20px;
+  font-size: 28px;
+  color: #70a5ff;
+}
+.box {
+  margin: 20px;
+  padding: 20px;
+  background: #1e293b;
+  border-radius: 15px;
+}
+input {
+  width: 70%;
+  padding: 12px;
+  border-radius: 10px;
+  border: none;
+}
+button {
+  padding: 12px;
+  background: #4f80ff;
+  color: white;
+  border: none;
+  border-radius: 10px;
+}
+</style>
+</head>
+<body>
+
+<header>Vx AI</header>
+
+<div class="box">
+<h2>Welcome to Vx AI</h2>
+<p>Your AI assistant</p>
+<input id="msg" placeholder="Ask anything...">
+<button onclick="send()">Send</button>
+<p id="answer"></p>
+</div>
+
+<script>
+function send() {
+  let text = document.getElementById("msg").value;
+  document.getElementById("answer").innerText =
+  "You asked: " + text + " (AI connection will be added next)";
+}
+</script>
+
+</body>
+</html>
