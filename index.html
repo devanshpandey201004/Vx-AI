@@ -50,13 +50,40 @@ button {
 <p id="answer"></p>
 </div>
 
+
 <script>
-function send() {
-  let text = document.getElementById("msg").value;
-  document.getElementById("answer").innerText =
-  "You asked: " + text + " (AI connection will be added next)";
+async function send() {
+  const input = document.getElementById("msg");
+  const answer = document.getElementById("answer");
+  const text = input.value.trim();
+
+  if (!text) {
+    answer.innerText = "Please type a message.";
+    return;
+  }
+
+  answer.innerText = "Vx AI is thinking...";
+
+  try {
+    const response = await fetch(
+      "https://vx-ai-backend.devanshpandey201004.workers.dev",
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({ message: text })
+      }
+    );
+
+    const data = await response.json();
+    answer.innerText = data.reply || "No reply received.";
+  } catch (error) {
+    answer.innerText = "Connection error. Please try again.";
+  }
 }
 </script>
+  
 
 </body>
 </html>
