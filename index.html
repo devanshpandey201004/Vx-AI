@@ -185,13 +185,50 @@ const chat = document.getElementById("chat");
 const form = document.getElementById("form");
 const input = document.getElementById("msg");
 
+
+const plusButton = document.getElementById("plusButton");
+const plusMenu = document.getElementById("plusMenu");
 const imageMode = document.getElementById("imageMode");
+const fileOption = document.getElementById("fileOption");
+const cameraOption = document.getElementById("cameraOption");
+const filePicker = document.getElementById("filePicker");
+const cameraPicker = document.getElementById("cameraPicker");
+const voiceButton = document.getElementById("voiceButton");
+const sendButton = document.getElementById("sendButton");
+
 let generateImage = false;
+
+plusButton.addEventListener("click", function() {
+  plusMenu.style.display =
+    plusMenu.style.display === "none" ? "block" : "none";
+});
 
 imageMode.addEventListener("click", function() {
   generateImage = !generateImage;
-  imageMode.textContent = generateImage ? "Image ON" : "Image";
+  imageMode.textContent =
+    generateImage ? "✓ Create image" : "Create image";
+  plusMenu.style.display = "none";
 });
+
+fileOption.addEventListener("click", function() {
+  filePicker.click();
+  plusMenu.style.display = "none";
+});
+
+cameraOption.addEventListener("click", function() {
+  cameraPicker.click();
+  plusMenu.style.display = "none";
+});
+
+function updateComposerButtons() {
+  const typing = input.value.trim().length > 0;
+  sendButton.style.display = typing ? "inline-flex" : "none";
+  voiceButton.style.display = typing ? "none" : "inline-flex";
+}
+
+input.addEventListener("input", updateComposerButtons);
+updateComposerButtons();
+  
   
 function addMessage(text, type) {
   const bubble = document.createElement("div");
