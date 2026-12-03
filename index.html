@@ -130,6 +130,87 @@ button {
   }
 }
   
+/* ChatGPT-style message composer */
+#bottom {
+  background: #000;
+  padding: 12px 14px 18px;
+}
+
+#form {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  max-width: 750px;
+  margin: auto;
+  padding: 8px 12px;
+  background: #303030;
+  border: 1px solid #484848;
+  border-radius: 32px;
+}
+
+#msg {
+  flex: 1;
+  min-width: 0;
+  padding: 12px 4px;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: white;
+  font-size: 16px;
+}
+
+#form button {
+  border: none;
+  background: transparent;
+  color: white;
+  box-shadow: none;
+  border-radius: 50%;
+  width: 42px;
+  height: 42px;
+  flex-shrink: 0;
+  font-size: 25px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#plusButton {
+  font-size: 30px !important;
+}
+
+#voiceButton,
+#sendButton {
+  background: #fff !important;
+  color: #111 !important;
+}
+
+#sendButton {
+  background: #fff !important;
+  font-size: 27px !important;
+}
+
+#plusMenu {
+  position: absolute;
+  bottom: 85px;
+  left: 16px;
+  background: #303030;
+  border: 1px solid #555;
+  border-radius: 18px;
+  padding: 10px;
+  z-index: 99;
+}
+
+#plusMenu button {
+  display: block;
+  width: 100%;
+  padding: 12px 18px;
+  background: transparent;
+  color: white;
+  border: none;
+  text-align: left;
+  font-size: 16px;
+}
+  
 </style>
 </head>
 
