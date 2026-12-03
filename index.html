@@ -206,9 +206,24 @@ form.addEventListener("submit", async function(event) {
       }
     );
 
-    const data = await response.json();
-    replyBubble.textContent =
-      data.reply || "No response received.";
+    
+const data = await response.json();
+
+if (data.type === "image" && data.image) {
+  replyBubble.textContent = "";
+
+  const img = document.createElement("img");
+  img.src = data.image;
+  img.alt = "Generated image";
+  img.style.maxWidth = "100%";
+  img.style.borderRadius = "12px";
+
+  replyBubble.appendChild(img);
+} else {
+  replyBubble.textContent =
+    data.reply || "No response received.";
+}
+    
 
   } catch (error) {
     replyBubble.textContent =
