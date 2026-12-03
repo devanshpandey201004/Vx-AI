@@ -145,15 +145,37 @@ button {
 
 <div id="bottom">
   
+
 <form id="form">
-  <button type="button" id="imageMode">Image</button>
+
+  <button type="button" id="plusButton">＋</button>
 
   <input id="msg" type="text"
     placeholder="Message Vx AI..."
-    autocomplete="off">
+    autocomplete="off"
+    enterkeyhint="send">
 
-  <button type="submit">↑</button>
+  <button type="button" id="voiceButton">🎙</button>
+
+  <button type="submit" id="sendButton">↑</button>
+
 </form>
+
+<div id="plusMenu" style="display:none;">
+
+  <button type="button" id="imageMode">Create image</button>
+
+  <button type="button" id="fileOption">Upload files</button>
+
+  <button type="button" id="cameraOption">Camera</button>
+
+</div>
+
+<input type="file" id="filePicker" multiple hidden>
+
+<input type="file" id="cameraPicker"
+  accept="image/*" capture="environment" hidden>
+  
   
   <div id="note">Vx AI can make mistakes. Check important information.</div>
 </div>
