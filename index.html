@@ -199,7 +199,10 @@ form.addEventListener("submit", async function(event) {
         headers: {
           "Content-Type": "application/json"
         },
-        body: JSON.stringify({ message: message })
+        body: JSON.stringify({
+  message: message,
+  action: generateImage ? "image" : "chat"
+})
       }
     );
 
