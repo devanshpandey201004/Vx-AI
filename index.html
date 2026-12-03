@@ -163,6 +163,14 @@ const chat = document.getElementById("chat");
 const form = document.getElementById("form");
 const input = document.getElementById("msg");
 
+const imageMode = document.getElementById("imageMode");
+let generateImage = false;
+
+imageMode.addEventListener("click", function() {
+  generateImage = !generateImage;
+  imageMode.textContent = generateImage ? "Image ON" : "Image";
+});
+  
 function addMessage(text, type) {
   const bubble = document.createElement("div");
   bubble.className = "message " + type;
