@@ -309,10 +309,12 @@ plusButton.addEventListener("click", function() {
 
 // Image mode
 // Open gallery from image icon
-imageMode.addEventListener("click", function() {
-  filePicker.click();
-  plusMenu.style.display = "none";
-});
+if (imageMode) {
+  imageMode.addEventListener("click", function() {
+    filePicker.click();
+    plusMenu.style.display = "none";
+  });
+}
 
 // Open file picker
 fileOption.addEventListener("click", function() {
