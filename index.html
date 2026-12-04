@@ -310,13 +310,9 @@ plusButton.addEventListener("click", function() {
 });
 
 // Image mode
+// Open gallery from image icon
 imageMode.addEventListener("click", function() {
-  generateImage = !generateImage;
-
-  imageMode.textContent = generateImage
-    ? "✓ Create image"
-    : "Create image";
-
+  filePicker.click();
   plusMenu.style.display = "none";
 });
 
