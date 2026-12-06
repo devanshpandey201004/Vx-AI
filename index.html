@@ -444,15 +444,14 @@ voiceButton.addEventListener("click", function() {
 });
 
 // Switch mic/send button while typing
+
 function updateComposerButtons() {
   const typing = input.value.trim().length > 0;
 
-  sendButton.style.display =
-    typing ? "inline-flex" : "none";
-
-  voiceButton.style.display =
-    typing ? "none" : "inline-flex";
+  voiceButton.style.display = "inline-flex";
+  sendButton.style.display = typing ? "inline-flex" : "none";
 }
+  
 
 input.addEventListener(
   "input",
