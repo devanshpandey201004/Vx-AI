@@ -454,9 +454,15 @@ voiceButton.innerHTML = `
 function updateComposerButtons() {
   const typing = input.value.trim().length > 0;
 
-  voiceButton.style.display = "inline-flex";
-  sendButton.style.display = typing ? "inline-flex" : "none";
+  if (typing) {
+    voiceButton.style.display = "none";
+    sendButton.style.display = "inline-flex";
+  } else {
+    voiceButton.style.display = "inline-flex";
+    sendButton.style.display = "none";
+  }
 }
+  
   
 
 input.addEventListener(
