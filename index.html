@@ -488,15 +488,23 @@ voiceButton.innerHTML = `
 
 function updateComposerButtons() {
   const typing = input.value.trim().length > 0;
+  const keyboardOpen = document.activeElement === input;
 
-  if (typing) {
-    voiceButton.style.display = "none";
-    sendButton.style.display = "inline-flex";
-  } else {
-    voiceButton.style.display = "inline-flex";
-    sendButton.style.display = "none";
-  }
+  voiceModeButton.style.display =
+    keyboardOpen ? "none" : "inline-flex";
+
+  voiceButton.style.display =
+    keyboardOpen && !typing ? "inline-flex" : "none";
+
+  sendButton.style.display =
+    keyboardOpen && typing ? "inline-flex" : "none";
 }
+
+input.addEventListener("focus", updateComposerButtons);
+input.addEventListener("blur", updateComposerButtons);
+input.addEventListener("input", updateComposerButtons);
+
+updateComposerButtons();
   
   
 
